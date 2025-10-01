@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GameZone — Tienda de Videojuegos</title>
+  <meta name="description" content="GameZone: comprar videojuegos digitales y físicos. Ofertas, comunidad, torneos y noticias.">
+  <style>
+        /* Estilos para los enlaces del header */
+    header nav ul li a {
+    color: #fff;               /* Texto blanco */
+    text-decoration: none;     /* Sin subrayado */
+    padding: 8px 16px;         /* Espaciado */
+    display: inline-block;     
+    transition: all 0.3s ease; /* Animación suave */
+    cursor: pointer;           /* Mostrar manita */
+    }
+
+    /* Efecto al pasar el cursor */
+    header nav ul li a:hover {
+    color: #ffcc00;            /* Cambiar color */
+    transform: scale(1.1);     /* Aumentar tamaño */
+    text-shadow: 0 0 8px #ffcc00; /* Brillo */
+    }
+
+    :root{--accent:#0b66ff;--muted:#6b7280;--bg:#0f1724;--card:#0b1220;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071028 0%,#071225 100%);color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+    header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:rgba(255,255,255,0.02);backdrop-filter:blur(6px);position:sticky;top:0;z-index:30}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo .icon{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),#7c3aed);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800}
+    nav{margin-left:8px;display:flex;gap:8px}
+    .nav-link{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+    .nav-link.active{background:var(--glass);color:#fff}
+    .search{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .search input{padding:8px 12px;border-radius:10px;border:0;background:#081428;color:#dbeafe;min-width:200px}
+    .icons{display:flex;gap:10px;align-items:center;margin-left:8px}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    main{padding:20px;max-width:1200px;margin:0 auto}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:center;margin-bottom:18px}
+    .hero .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px}
+    .carousel{height:180px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#061127}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card-product{background:var(--card);padding:12px;border-radius:10px}
+    .card-product img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .product-info{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag{padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:999px;font-size:12px;color:var(--muted)}
+    .aside{background:var(--card);padding:12px;border-radius:10px}
+    .filters label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+    footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)} .search input{min-width:120px}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr} nav{display:none}}
+    /* community / news / tournaments */
+    .section{margin-top:18px}
+    .list{display:flex;flex-direction:column;gap:10px}
+    .post{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:10px}
+    /* cart */
+    .cart-drawer{position:fixed;right:18px;top:70px;width:340px;max-height:80vh;background:linear-gradient(180deg,#031026,#071428);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(2,6,23,0.6);overflow:auto;display:none;z-index:60}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .badge{background:#0b1220;padding:6px 8px;border-radius:999px;color:var(--muted);font-size:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dbeafe;padding:8px 10px;border-radius:8px}
+    /* forms */
+    input[type=text], input[type=email], input[type=password], select, textarea{width:100%;padding:8px;border-radius:8px;border:0;background:#061226;color:#e6eef8}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    .form-row{display:flex;gap:8px}
+    .form-row > *{flex:1}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="icon">GZ</div><div>GameZone</div></div>
+    <nav>
+      <a class="nav-link active" data-route="home">Inicio</a>
+      <a class="nav-link" data-route="catalog">Tienda</a>
+      <a class="nav-link" data-route="offers">Ofertas</a>
+      <a class="nav-link" data-route="community">Comunidad</a>
+      <a class="nav-link" data-route="tournaments">Torneos</a>
+      <a class="nav-link" data-route="news">Noticias</a>
+      <a class="nav-link" data-route="support">Soporte</a>
+      <a class="nav-link" data-route="account">Mi Cuenta</a>
+    </nav>
+
+    <div class="search">
+      <input id="searchInput" placeholder="Buscar juegos, consolas...">
+      <div class="icons">
+        <button class="btn-ghost" id="btnAccount">Iniciar sesión</button>
+        <button class="btn" id="btnCart">Carrito <span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ROUTES -->
+    <section id="route-home" class="route">
+      <div class="hero">
+        <div class="card">
+          <h2>Bienvenido a GameZone</h2>
+          <p class="small">Compra videojuegos digitales y físicos, descubre ofertas y conecta con la comunidad gamer.</p>
+          <div class="carousel" id="carousel">Lanzamientos y Promos</div>
+
+          <div class="section">
+            <h3>Juegos más vendidos</h3>
+            <div class="grid" id="bestSellers"></div>
+          </div>
+        </div>
+
+        <aside class="aside">
+          <h4>Accesos rápidos</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <button class="btn" data-route="catalog">Ver videojuegos</button>
+            <button class="btn-ghost" data-route="offers">Ver ofertas</button>
+            <button class="btn-ghost" data-route="community">Ir a la comunidad</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <h5>Filtros recomendados</h5>
+            <div class="tags" style="margin-top:8px">
+              <span class="tag">PS5</span><span class="tag">Xbox</span><span class="tag">PC</span><span class="tag">RPG</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section">
+        <h3>Últimas noticias</h3>
+        <div class="list" id="homeNews"></div>
+      </div>
+
+    </section>
+
+    <section id="route-catalog" class="route" style="display:none">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <aside style="width:260px" class="aside">
+          <h4>Filtros</h4>
+          <div class="filters">
+            <label>Plataforma</label>
+            <select id="filterPlatform"><option value="all">Todas</option><option>PC</option><option>PS5</option><option>Xbox</option><option>Switch</option></select>
+            <label>Género</label>
+            <select id="filterGenre"><option value="all">Todos</option><option>Acción</option><option>RPG</option><option>Deportes</option><option>Estrategia</option></select>
+            <label>Ordenar</label>
+            <select id="sortBy"><option value="popular">Más populares</option><option value="priceAsc">Precio (menor)</option><option value="priceDesc">Precio (mayor)</option></select>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Categorías</h4>
+            <ul style="padding-left:16px;color:var(--muted)"><li>Nuevos lanzamientos</li><li>Ediciones especiales</li><li>Bundles</li></ul>
+          </div>
+        </aside>
+
+        <div style="flex:1">
+          <h2>Catálogo</h2>
+          <div class="grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-offers" class="route" style="display:none">
+      <h2>Ofertas y Promociones</h2>
+      <div class="grid" id="offersGrid"></div>
+    </section>
+
+    <section id="route-community" class="route" style="display:none">
+      <h2>Comunidad Gamer</h2>
+      <div style="display:flex;gap:12px">
+        <aside style="width:260px" class="aside">
+          <h4>Foros</h4>
+          <ul style="padding-left:16px;color:var(--muted)">
+            <li data-forum="rpg">RPG</li><li data-forum="esports">eSports</li><li data-forum="indie">Indie & Retro</li><li data-forum="hardware">Hardware</li>
+          </ul>
+          <button class="btn" id="btnNewPost">Crear publicación</button>
+          <div style="margin-top:12px">
+            <h5>Grupos</h5>
+            <ul style="padding-left:16px;color:var(--muted)"><li>RPG Lovers</li><li>Speedrunners</li><li>Co-op Partners</li></ul>
+          </div>
+        </aside>
+        <div style="flex:1">
+          <div style="margin-bottom:12px" class="post">
+            <strong>Crear nueva publicación</strong>
+            <div style="margin-top:8px">
+              <label>Título</label>
+              <input id="postTitle" type="text" placeholder="Título">
+              <label>Contenido</label>
+              <textarea id="postContent" rows="4" placeholder="Comparte guías, pregunta o debate"></textarea>
+              <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="btnCreatePost">Publicar</button><button class="btn-ghost" id="btnClearPost">Limpiar</button></div>
+            </div>
+          </div>
+          <div class="list" id="postsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-tournaments" class="route" style="display:none">
+      <h2>Torneos y Eventos</h2>
+      <div style="display:flex;gap:12px">
+        <div style="flex:2">
+          <div class="post">
+            <h3>Torneo mensual — Shooter Cup</h3>
+            <p class="small">Inscripciones abiertas. Premios para el top 3 y transmisiones en vivo.</p>
+            <form id="formRegisterTournament">
+              <label>Alias / Nick</label>
+              <input id="tNick" type="text" placeholder="Tu alias">
+              <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="submit">Inscribirme</button><button class="btn-ghost" type="button" id="btnClearReg">Limpiar</button></div>
+            </form>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Rankings</h4>
+            <div class="post" id="ranking"></div>
+          </div>
+        </div>
+        <aside style="width:320px" class="aside">
+          <h4>Próximos eventos</h4>
+          <ul style="padding-left:16px;color:var(--muted)" id="upcomingEvents"></ul>
+          <div style="margin-top:12px">
+            <h5>Transmisiones</h5>
+            <p class="small">Sigue en vivo en Twitch/YouTube — enlaces dentro del evento.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="route-news" class="route" style="display:none">
+      <h2>Noticias y Reseñas</h2>
+      <div class="list" id="newsList"></div>
+    </section>
+
+    <section id="route-support" class="route" style="display:none">
+      <h2>Soporte y Ayuda</h2>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1" class="post">
+          <h3>Preguntas frecuentes</h3>
+          <p class="small">¿Necesitas ayuda con una compra o descarga?</p>
+          <ul class="small">
+            <li>Cómo descargar juegos digitales</li>
+            <li>Política de reembolsos</li>
+            <li>Contacto y atención</li>
+          </ul>
+        </div>
+        <aside style="width:320px" class="aside">
+          <h4>Contacto</h4>
+          <p class="small">chat@gamezone.example</p>
+          <form id="contactForm">
+            <label>Nombre</label>
+            <input id="contactName" type="text">
+            <label>Correo</label>
+            <input id="contactEmail" type="email">
+            <label>Mensaje</label>
+            <textarea id="contactMessage" rows="3"></textarea>
+            <div style="margin-top:8px"><button class="btn" type="submit">Enviar</button></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="route-account" class="route" style="display:none">
+      <h2>Mi Cuenta</h2>
+      <div style="display:flex;gap:12px">
+        <aside style="width:320px" class="aside">
+          <h4>Acceso</h4>
+          <div>
+            <button class="btn" id="showLogin">Iniciar sesión</button>
+            <button class="btn-ghost" id="showRegister">Registrarme</button>
+          </div>
+          <div style="margin-top:12px">
+            <h5>Perfil</h5>
+            <div id="profileBox" class="small">No has iniciado sesión</div>
+          </div>
+        </aside>
+
+        <div style="flex:1">
+          <div class="post">
+            <h3>Biblioteca</h3>
+            <div id="libraryList" class="list"><div class="small">No hay juegos en la biblioteca</div></div>
+          </div>
+
+          <div style="margin-top:12px" class="post">
+            <h3>Historial de Compras</h3>
+            <div id="purchaseHistory" class="small">Sin compras registradas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Article modal (simple) -->
+    <div id="articleModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#061126;padding:18px;border-radius:10px;z-index:80;max-width:760px;width:90%">
+      <button class="btn-ghost" id="closeArticle" style="float:right">Cerrar</button>
+      <div id="articleContent"></div>
+    </div>
+
+  </main>
+
+  <div class="cart-drawer" id="cartDrawer">
+    <h3>Carrito</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div class="small">Total</div>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <div>
+        <button class="btn-ghost" id="btnClear">Vaciar</button>
+        <button class="btn" id="btnCheckout">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+      <div>© GameZone 2025 — Tienda de videojuegos</div>
+      <div class="small">Política de privacidad • Términos • Soporte</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mock data
+    const products = [
+      {id:1,title:'FIFA 25 (PS5)',platform:'PS5',genre:'Deportes',price:59.99,img:'https://picsum.photos/seed/fifa/600/400',featured:true,stock:12},
+      {id:2,title:'Call of Duty: Phantom (Xbox)',platform:'Xbox',genre:'Acción',price:69.99,img:'https://picsum.photos/seed/cod/600/400',featured:true,stock:6},
+      {id:3,title:'Eternal Quest (PC)',platform:'PC',genre:'RPG',price:39.99,img:'https://picsum.photos/seed/rpg/600/400',featured:true,stock:0},
+      {id:4,title:'Retro Kart (Switch)',platform:'Switch',genre:'Indie',price:29.99,img:'https://picsum.photos/seed/kart/600/400',featured:false,stock:20},
+      {id:5,title:'Strategy Minds (PC)',platform:'PC',genre:'Estrategia',price:24.99,img:'https://picsum.photos/seed/strat/600/400',featured:false,stock:15},
+      {id:6,title:'Sky Realms (PS5)',platform:'PS5',genre:'Aventura',price:49.99,img:'https://picsum.photos/seed/sky/600/400',featured:false,stock:8}
+    ];
+
+    const news = [
+      {id:1,title:'Lanzamiento de Eternal Quest: guía inicial',summary:'Todo lo que necesitas saber para empezar.',content:'<p>Eternal Quest llega con un mundo abierto...</p>'},
+      {id:2,title:'Ofertas de verano: descuentos hasta 60%',summary:'Aprovecha bundles y ofertas por tiempo limitado.',content:'<p>Las ofertas incluyen títulos AAA e indies...</p>'}
+    ];
+
+    const posts = [
+      {id:1,user:'Ana',title:'Mejor build para Eternal Quest',content:'Comparto mi guía...'},
+      {id:2,user:'Carlos',title:'¿Quién juega en PC?',content:'Busco teammates para Ranked.'}
+    ];
+
+    const events = [{id:1,title:'Shooter Cup — 12 Oct'},{id:2,title:'Indie Jam — 28 Oct'}];
+
+    // Simple SPA routing
+    const routes = document.querySelectorAll('[data-route]');
+    routes.forEach(r=>r.addEventListener('click',()=>navigate(r.dataset.route)));
+    document.querySelectorAll('.nav-link').forEach(n=>n.addEventListener('click',e=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));e.target.classList.add('active')}))
+
+    function navigate(route){
+      document.querySelectorAll('.route').forEach(s=>s.style.display='none');
+      const target = document.getElementById('route-'+route);
+      if(target){ target.style.display='block'; }
+      if(route==='catalog') renderCatalog();
+      if(route==='offers') renderOffers();
+      if(route==='community') renderPosts();
+      if(route==='tournaments') renderTournaments();
+      if(route==='news') renderNews();
+      if(route==='home') renderHome();
+      if(route==='account') renderAccount();
+    }
+    // init
+    navigate('home');
+
+    // render helpers
+    function formatPrice(v){return '$'+v.toFixed(2)}
+
+    function renderHome(){
+      const bs = products.filter(p=>p.featured).slice(0,3);
+      const el = document.getElementById('bestSellers'); el.innerHTML='';
+      bs.forEach(p=>{el.innerHTML+=productCard(p)});
+      const newsEl = document.getElementById('homeNews'); newsEl.innerHTML = news.map(n=>`<div class="post"><strong>${n.title}</strong><p class="small">${n.summary}</p><button class="btn-ghost" data-article="${n.id}">Leer</button></div>`).join('');
+      document.querySelectorAll('[data-article]').forEach(b=>b.addEventListener('click',e=>openArticle(e.target.dataset.article)));
+    }
+
+    function productCard(p){
+      return `<div class="card-product" data-id="${p.id}"><img src="${p.img}" alt="${p.title}"><div class="product-info"><div><strong>${p.title}</strong><div class="small">${p.platform} • ${p.genre}</div></div><div style="text-align:right"><div><strong>${formatPrice(p.price)}</strong></div><div style="margin-top:6px">${p.stock>0?'<button class="btn addBtn" data-id="'+p.id+'">Agregar</button>':'<span class="tag">AGOTADO</span>'}</div></div></div></div>`;
+    }
+
+    function renderCatalog(){
+      const grid = document.getElementById('catalogGrid'); grid.innerHTML='';
+      const platform = document.getElementById('filterPlatform').value;
+      const genre = document.getElementById('filterGenre').value;
+      const sort = document.getElementById('sortBy').value;
+      let list = products.slice();
+      if(platform!=='all') list=list.filter(p=>p.platform===platform);
+      if(genre!=='all') list=list.filter(p=>p.genre===genre);
+      if(sort==='priceAsc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='priceDesc') list.sort((a,b)=>b.price-a.price);
+      list.forEach(p=>grid.innerHTML+=productCard(p));
+      attachAddButtons();
+    }
+
+    function renderOffers(){
+      const grid = document.getElementById('offersGrid'); grid.innerHTML='';
+      const offers = products.filter((p,i)=>i%2===0);
+      offers.forEach(p=>grid.innerHTML+=`<div class="card-product"><img src="${p.img}" alt="${p.title}"><div style="margin-top:8px"><strong>${p.title}</strong><div class="small">Oferta especial</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div><strong>${formatPrice(p.price*0.8)}</strong><div class="small"><s>${formatPrice(p.price)}</s></div></div><div>${p.stock>0?'<button class="btn addBtn" data-id="'+p.id+'">Agregar</button>':'<span class="tag">AGOTADO</span>'}</div></div></div>`);
+      attachAddButtons();
+    }
+
+    function renderPosts(){
+      const list = document.getElementById('postsList'); list.innerHTML='';
+      posts.forEach(p=>list.innerHTML+=`<div class="post"><strong>${p.title}</strong><div class="small">por ${p.user}</div><p class="small">${p.content}</p></div>`);
+    }
+
+    function renderTournaments(){
+      document.getElementById('ranking').innerHTML='<ol><li>Ana — 3200 pts</li><li>Carlos — 2950 pts</li><li>Lucía — 2890 pts</li></ol>';
+      document.getElementById('upcomingEvents').innerHTML = events.map(e=>`<li>${e.title}</li>`).join('');
+    }
+
+    function renderNews(){
+      const list = document.getElementById('newsList'); list.innerHTML='';
+      news.forEach(n=>list.innerHTML+=`<div class="post"><strong>${n.title}</strong><p class="small">${n.summary}</p><div style="margin-top:8px"><button class="btn-ghost" data-article="${n.id}">Leer artículo</button></div></div>`);
+      document.querySelectorAll('[data-article]').forEach(b=>b.addEventListener('click',e=>openArticle(e.target.dataset.article)));
+    }
+
+    // simple search
+    document.getElementById('searchInput').addEventListener('input',e=>{
+      const q=e.target.value.toLowerCase();
+      document.querySelectorAll('.card-product').forEach(c=>{
+        const id=+c.dataset.id; const p=products.find(x=>x.id===id);
+        if(!p)return; c.style.display = (p.title.toLowerCase().includes(q) || p.genre.toLowerCase().includes(q) ) ? '' : 'none';
+      })
+    });
+
+    // filters events
+    document.getElementById('filterPlatform').addEventListener('change',renderCatalog);
+    document.getElementById('filterGenre').addEventListener('change',renderCatalog);
+    document.getElementById('sortBy').addEventListener('change',renderCatalog);
+
+    // cart logic
+    let cart = [];
+    const cartDrawer = document.getElementById('cartDrawer');
+    document.getElementById('btnCart').addEventListener('click',()=>{cartDrawer.style.display = cartDrawer.style.display==='block'?'none':'block'});
+    document.getElementById('btnClear').addEventListener('click',()=>{cart=[];renderCart()});
+
+    function attachAddButtons(){
+      document.querySelectorAll('.addBtn').forEach(b=>b.addEventListener('click',()=>{
+        const id=+b.dataset.id; addToCart(id);
+      }))
+    }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id); if(!p || p.stock===0) return alert('Producto no disponible');
+      const existing = cart.find(c=>c.id===id);
+      if(existing){ existing.qty++; } else { cart.push({id:p.id,title:p.title,price:p.price,qty:1}); }
+      renderCart();
+    }
+
+    function renderCart(){
+      const container = document.getElementById('cartItems'); container.innerHTML='';
+      let total=0; cart.forEach(it=>{ total += it.price*it.qty; container.innerHTML += `<div class="cart-item"><div style="flex:1"><strong>${it.title}</strong><div class="small">${formatPrice(it.price)} x ${it.qty}</div></div><div><button class="btn-ghost" data-remove="${it.id}">-</button></div></div>` });
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+      document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+      document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{
+        const id=+b.dataset.remove; const idx = cart.findIndex(x=>x.id===id); if(idx>-1){ cart[idx].qty--; if(cart[idx].qty<=0) cart.splice(idx,1); renderCart(); }
+      }))
+    }
+
+    // account / posts / register / login (mocked locally)
+    let currentUser = null; // {name,email}
+    function renderAccount(){
+      document.getElementById('profileBox').textContent = currentUser ? `${currentUser.name} • ${currentUser.email}` : 'No has iniciado sesión';
+      const library = document.getElementById('libraryList'); library.innerHTML='';
+      if(currentUser && cart.length>0){ cart.forEach(it=>library.innerHTML+=`<div class="post">${it.title} <div class="small">Comprado</div></div>`); } else { library.innerHTML='<div class="small">No hay juegos en la biblioteca</div>' }
+    }
+
+    document.getElementById('btnAccount').addEventListener('click',()=>{ navigate('account'); });
+    document.getElementById('showLogin').addEventListener('click',()=>openLogin());
+    document.getElementById('showRegister').addEventListener('click',()=>openRegister());
+
+    function openLogin(){
+      const name = prompt('Correo (demo)'); if(!name) return; const pw = prompt('Contraseña (demo)');
+      // demo login: accept any
+      currentUser = {name: name.split('@')[0] || 'Usuario', email: name};
+      alert('Inicio de sesión simulado'); renderAccount();
+    }
+    function openRegister(){
+      const email = prompt('Correo'); if(!email) return; const name = prompt('Nombre'); currentUser = {name: name||'Usuario', email}; alert('Registro simulado'); renderAccount();
+    }
+
+    // create post
+    document.getElementById('btnCreatePost').addEventListener('click',()=>{
+      const t = document.getElementById('postTitle').value.trim(); const c = document.getElementById('postContent').value.trim();
+      if(!t||!c) return alert('Completa título y contenido'); posts.unshift({id:Date.now(),user: currentUser?currentUser.name:'Anónimo',title:t,content:c}); renderPosts(); document.getElementById('postTitle').value=''; document.getElementById('postContent').value='';
+    });
+    document.getElementById('btnClearPost').addEventListener('click',()=>{ document.getElementById('postTitle').value=''; document.getElementById('postContent').value=''; });
+
+    // tournament register
+    document.getElementById('formRegisterTournament').addEventListener('submit',e=>{ e.preventDefault(); const nick = document.getElementById('tNick').value.trim(); if(!nick) return alert('Ingresa tu alias'); alert('Inscripción recibida: '+nick); document.getElementById('tNick').value=''; });
+    document.getElementById('btnClearReg').addEventListener('click',()=>{ document.getElementById('tNick').value=''; });
+
+    // contact form
+    document.getElementById('contactForm').addEventListener('submit',e=>{ e.preventDefault(); alert('Mensaje enviado. Nuestro equipo responderá por correo.'); document.getElementById('contactName').value=''; document.getElementById('contactEmail').value=''; document.getElementById('contactMessage').value=''; });
+
+    // article modal
+    function openArticle(id){ const a = news.find(n=>n.id==id); if(!a) return; document.getElementById('articleContent').innerHTML = `<h3>${a.title}</h3>${a.content}`; document.getElementById('articleModal').style.display='block'; }
+    document.getElementById('closeArticle').addEventListener('click',()=>document.getElementById('articleModal').style.display='none');
+
+    // create product attach
+    function attachAddButtons(){
+      document.querySelectorAll('.addBtn').forEach(b=>b.addEventListener('click',()=>{
+        const id=+b.dataset.id; addToCart(id);
+      }))
+    }
+
+    // initial renders
+    renderHome(); renderCatalog(); renderOffers(); renderPosts(); renderNews(); renderTournaments(); renderAccount();
+    // attach remaining add buttons
+    attachAddButtons();
+
+  </script>
+</body>
+</html>
